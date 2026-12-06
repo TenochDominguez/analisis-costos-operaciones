@@ -106,8 +106,13 @@ h2{font-size:clamp(32px,4.5vw,52px);line-height:1.05;letter-spacing:-.03em;margi
 .cta p{color:var(--soft);max-width:32em;margin:14px auto 0}
 footer{padding:28px max(5vw,16px) 40px;color:var(--soft);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
 @media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.nav{padding-left:16px;border-radius:26px}.nav nav a{padding:10px 12px}.card{padding:20px}}
+@media(max-width:600px){.nav{padding-left:16px;border-radius:26px}.lang{position:absolute;top:6px;right:8px}.nav nav a{padding:10px 12px}.card{padding:20px}}
 @media(prefers-reduced-motion:reduce){.ring{animation:none}.card,.tilt{transition:none}html{scroll-behavior:auto}}
+.navr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lang{display:flex;padding:3px;border-radius:999px;background:var(--glass);border:1px solid var(--line)}
+.lang button{border:0;background:none;color:var(--soft);font:inherit;font-size:14px;font-weight:600;min-width:44px;min-height:38px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 60%,transparent);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -115,20 +120,26 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--soft);font-size:14px;display:
 
 <header class="nav glass">
   <a class="brand" href="#inicio">Tenoch Dominguez</a>
-  <nav aria-label="Secciones">
-    <a href="#apps">Apps</a>
-    <a href="#proceso">Cómo trabajo</a>
-    <a href="#sobre-mi">Sobre mí</a>
-  </nav>
+  <div class="navr">
+    <nav aria-label="Secciones" id="navlinks">
+      <a href="#apps" data-i="nApps">Apps</a>
+      <a href="#proceso" data-i="nHow">Cómo trabajamos</a>
+      <a href="#sobre-mi" data-i="nAbout">Sobre mí</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" id="lang-es" data-l="es" aria-pressed="true">ES</button>
+      <button type="button" id="lang-en" data-l="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
 </header>
 
 <main>
 <section class="band hero" id="inicio">
   <div class="wrap">
-    <h1>Apps que resuelven problemas reales.</h1>
-    <p class="lede">Soy Tenoch Dominguez. Diseño y construyo aplicaciones web con Base44 para negocios, servicios y comunidades. Abre cualquiera y pruébala tú mismo.</p>
+    <h1 data-i="h1">Apps que resuelven problemas reales.</h1>
+    <p class="lede" data-i="lede">Soy Tenoch Dominguez. Ofrecemos soluciones digitales para negocios, servicios y comunidades. Abre cualquiera de nuestras apps y pruébala tú mismo.</p>
     <div class="ctas">
-      <a class="btn primary" href="#apps">Ver mis apps</a>
+      <a class="btn primary" href="#apps" data-i="cta1">Ver las apps</a>
     </div>
     <div class="stage" id="stage" aria-hidden="true">
       <div class="floor"></div>
@@ -142,8 +153,8 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--soft);font-size:14px;display:
   <div class="wrap">
     <div class="head">
       <div>
-        <h2>Mis apps</h2>
-        <p>Toca «Abrir app» para usarla en vivo. Las que dicen «Próximamente» siguen en construcción.</p>
+        <h2 data-i="appsT">Nuestras apps</h2>
+        <p data-i="appsP">Toca «Abrir app» para usarla en vivo. Las que dicen «Próximamente» siguen en construcción.</p>
       </div>
       <div class="chips glass" role="group" aria-label="Filtrar apps" id="chips"></div>
     </div>
@@ -153,7 +164,7 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--soft);font-size:14px;display:
 
 <section class="band" id="proceso">
   <div class="wrap">
-    <h2>Cómo trabajo</h2>
+    <h2 data-i="howT">Cómo trabajamos</h2>
     <div class="how" id="how"></div>
   </div>
 </section>
@@ -161,9 +172,9 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--soft);font-size:14px;display:
 <section class="band" id="sobre-mi">
   <div class="wrap about">
     <div class="glass">
-      <h2>De la obra al dato.</h2>
-      <p>Vengo del trabajo de campo: impermeabilización, tablaroca, pintura y remodelación. Sé lo que necesita un negocio de servicios porque lo he vivido: cotizar rápido, dar seguimiento al cliente y saber cuánto se gana en cada proyecto.</p>
-      <p>Hoy convierto esa experiencia en herramientas digitales y en análisis de datos que ayudan a tomar mejores decisiones.</p>
+      <h2 data-i="aboutT">De la obra al dato.</h2>
+      <p data-i="about1">Vengo del trabajo de campo: impermeabilización, tablaroca, pintura y remodelación. Sé lo que necesita un negocio de servicios porque lo he vivido: cotizar rápido, dar seguimiento al cliente y saber cuánto se gana en cada proyecto.</p>
+      <p data-i="about2">Hoy convertimos esa experiencia en soluciones digitales y análisis de datos que ayudan a tomar mejores decisiones.</p>
     </div>
     <div class="glass skills" id="skills"></div>
   </div>
@@ -171,16 +182,16 @@ footer{padding:28px max(5vw,16px) 40px;color:var(--soft);font-size:14px;display:
 
 <section class="band">
   <div class="wrap cta glass">
-    <h2>¿Tu negocio necesita una app?</h2>
-    <p>Cotizadores, seguimiento de clientes, control de gastos o una página para vender más. Cuéntame tu idea y la hacemos realidad.</p>
-    <div class="ctas"><a class="btn primary" href="#apps">Explorar ejemplos</a></div>
+    <h2 data-i="ctaT">¿Tu negocio necesita una solución digital?</h2>
+    <p data-i="ctaP">Cotizadores, seguimiento de clientes, control de gastos o una página para vender más. Cuéntanos tu idea y la hacemos realidad.</p>
+    <div class="ctas"><a class="btn primary" href="#apps" data-i="cta2">Explorar ejemplos</a></div>
   </div>
 </section>
 </main>
 
 <footer>
   <span>© 2026 Tenoch Dominguez</span>
-  <span>Apps creadas con Base44</span>
+  <span data-i="foot">Soluciones digitales</span>
 </footer>
 
 <script>
@@ -204,23 +215,58 @@ ear:'<path d="M5 12a7 7 0 0 1 14 0c0 3-3 4-3 7a3 3 0 0 1-6 0"/><path d="M9 12a3 
 rocket:'<path d="M12 3c4 2 6 6 5 11l-3 3h-4l-3-3C6 9 8 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M8 17l-2 4M16 17l2 4"/>'};
 const svg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg>';
 
+const T={
+es:{nApps:'Apps',nHow:'Cómo trabajamos',nAbout:'Sobre mí',h1:'Apps que resuelven problemas reales.',lede:'Soy Tenoch Dominguez. Ofrecemos soluciones digitales para negocios, servicios y comunidades. Abre cualquiera de nuestras apps y pruébala tú mismo.',cta1:'Ver las apps',appsT:'Nuestras apps',appsP:'Toca «Abrir app» para usarla en vivo. Las que dicen «Próximamente» siguen en construcción.',howT:'Cómo trabajamos',aboutT:'De la obra al dato.',about1:'Vengo del trabajo de campo: impermeabilización, tablaroca, pintura y remodelación. Sé lo que necesita un negocio de servicios porque lo he vivido: cotizar rápido, dar seguimiento al cliente y saber cuánto se gana en cada proyecto.',about2:'Hoy convertimos esa experiencia en soluciones digitales y análisis de datos que ayudan a tomar mejores decisiones.',ctaT:'¿Tu negocio necesita una solución digital?',ctaP:'Cotizadores, seguimiento de clientes, control de gastos o una página para vender más. Cuéntanos tu idea y la hacemos realidad.',cta2:'Explorar ejemplos',foot:'Soluciones digitales',
+s:['apps creadas','en línea hoy','en construcción'],open:'Abrir app ↗',live:'En línea',soon:'Próximamente',build:'En construcción',empty:'No hay apps en esta categoría.',filt:'Filtrar apps',
+f:{todas:'Todas',vivas:'En línea',negocio:'Negocios',herramienta:'Herramientas',comunidad:'Comunidad'},
+steps:[['Escuchamos el problema','Entendemos cómo trabaja tu negocio hoy: qué te quita tiempo, qué se pierde y qué números necesitas ver.'],['Construimos rápido','En pocos días tienes una primera versión funcionando para probarla con clientes reales.'],['Publicamos y mejoramos','La app queda en línea con su propio enlace, y la seguimos ajustando con lo que dicen tus datos.']],
+skills:[['Análisis de datos','Ordeno información para encontrar qué funciona y qué no.'],['Planeación y logística','He organizado actividades grandes con muchas personas y detalles.'],['Comunicación','Hablo en público con soltura y explico lo técnico en palabras simples.'],['Oficio en remodelación','Impermeabilización, tablaroca y pintura: conozco el trabajo desde adentro.']]},
+en:{nApps:'Apps',nHow:'How we work',nAbout:'About me',h1:'Apps that solve real problems.',lede:'I\'m Tenoch Dominguez. We offer digital solutions for businesses, services and communities. Open any of our apps and try it yourself.',cta1:'See the apps',appsT:'Our apps',appsP:'Tap “Open app” to use it live. Apps marked “Coming soon” are still being built.',howT:'How we work',aboutT:'From the job site to the data.',about1:'I come from hands-on field work: waterproofing, drywall, painting and remodeling. I know what a service business needs because I\'ve lived it: quoting fast, keeping clients updated and knowing the profit on every project.',about2:'Today we turn that experience into digital solutions and data analysis that help people make better decisions.',ctaT:'Does your business need a digital solution?',ctaP:'Quote builders, client tracking, expense control or a page that sells more. Tell us your idea and we\'ll make it happen.',cta2:'Explore examples',foot:'Digital solutions',
+s:['apps built','live today','in progress'],open:'Open app ↗',live:'Live',soon:'Coming soon',build:'In progress',empty:'No apps in this category.',filt:'Filter apps',
+f:{todas:'All',vivas:'Live',negocio:'Business',herramienta:'Tools',comunidad:'Community'},
+steps:[['We listen','We learn how your business works today: what wastes your time, what gets lost and which numbers you need to see.'],['We build fast','Within days you have a working first version to test with real clients.'],['We launch and improve','The app goes live with its own link, and we keep refining it based on what your data shows.']],
+skills:[['Data analysis','I organize information to find what works and what doesn\'t.'],['Planning and logistics','I\'ve organized large events with many people and moving parts.'],['Communication','I speak in public with ease and explain technical things in plain words.'],['Remodeling trade','Waterproofing, drywall and painting: I know the work from the inside.']]}};
+
 const apps=[
-{n:'Grúas Periférico',k:'grua',cat:'negocio',cl:'Negocio',c:['#ffb340','#ff6b1a'],url:'https://gruasperiferico.com',d:'Sitio web con dominio propio para un servicio de grúas: presenta el servicio y facilita que los clientes pidan ayuda.',f:['Dominio propio','Móvil primero']},
-{n:'Gestor Proyectos Admin',k:'gestor',cat:'herramienta',cl:'Finanzas y operaciones',c:['#34c759','#0a9b6c'],url:'https://proficient-clear-admin-flow.base44.app',d:'Control administrativo de proyectos: registra ingresos, pagos al personal y gastos de material y operación, y genera facturas con IVA.',f:['Ingresos y gastos','Facturación','Comprobantes']},
-{n:'Carta QR Pro',k:'qr',cat:'negocio',cl:'Restaurantes',c:['#3a3a3c','#000000'],url:'https://carta-qr-pro-25b23300.base44.app',d:'Menú digital para restaurantes que el cliente abre desde un código QR en la mesa.',f:['Menú digital','Código QR']},
-{n:'ECO Solutions',k:'leaf',cat:'negocio',cl:'Presencia digital',c:['#30d0c8','#0f7d77'],url:'https://ecosolutions.base44.app',d:'Página de presentación de ECO, mi marca de soluciones digitales.',f:['Landing page']},
-{n:'Ilumina al mundo',k:'star',cat:'comunidad',cl:'Juego navideño',c:['#ff453a','#c41230'],url:'https://ilumina-al-mundo.base44.app',d:'Desafío navideño: encuentra la máquina de «Ilumina el Mundo» escondida en escenas ilustradas de la Ciudad de México antes de que se acabe el tiempo.',f:['Juego','Contra reloj','CDMX']},
-{n:'AhorraCocina',k:'pot',cat:'herramienta',cl:'Hogar',c:['#ffd60a','#f59e0b'],url:'https://ahorra-cocina-copy-23106792.base44.app',d:'Herramienta para organizar la cocina y gastar menos en el súper.',f:['Ahorro','Hogar']},
-{n:'PRAGMA SE',k:'roof',cat:'negocio',cl:'Impermeabilización',c:['#5ac8fa','#0a64d6'],url:'',d:'Gestión de servicios de impermeabilización y mantenimiento: el cliente solicita, sigue el avance con fotos y recibe cotizaciones precisas. Incluye un visualizador con IA.',f:['Cotizador','Seguimiento','IA']},
-{n:'ECO Agencia Digital',k:'agency',cat:'negocio',cl:'Agencia',c:['#c5a059','#6f5524'],url:'',d:'Portafolio de agencia: desarrollo web, automatización, IA y gestión de contenido, con formulario de contacto para captar clientes.',f:['Captación de clientes','Servicios']},
-{n:'ECO WorkSpace',k:'cal',cat:'herramienta',cl:'Reservas',c:['#64d2ff','#2f6bff'],url:'',d:'Plataforma de reservas para negocios de servicios: calendario, membresías, tarjeta de lealtad y automatizaciones.',f:['Agenda','Membresías','Lealtad']},
-{n:'TempoTalk',k:'timer',cat:'herramienta',cl:'Oratoria',c:['#30d158','#ff9f0a'],url:'',d:'Semáforo inalámbrico para discursos: el iPhone es el control y el iPad muestra el tiempo y los colores al orador.',f:['Tiempo real','iPhone + iPad']}];
+{n:'Grúas Periférico',k:'grua',cat:'negocio',c:['#ffb340','#ff6b1a'],url:'https://gruasperiferico.com',
+ es:['Negocio','Sitio web con dominio propio para un servicio de grúas: presenta el servicio y facilita que los clientes pidan ayuda.',['Dominio propio','Móvil primero']],
+ en:['Business','Website with its own domain for a tow-truck service: presents the service and makes it easy for clients to call for help.',['Custom domain','Mobile first']]},
+{n:'Gestor Proyectos Admin',k:'gestor',cat:'herramienta',c:['#34c759','#0a9b6c'],url:'https://proficient-clear-admin-flow.base44.app',
+ es:['Finanzas y operaciones','Control administrativo de proyectos: registra ingresos, pagos al personal y gastos de material y operación, y genera facturas con IVA.',['Ingresos y gastos','Facturación','Comprobantes']],
+ en:['Finance and operations','Project admin control: records income, staff payments, material and operating costs, and creates invoices with VAT.',['Income and expenses','Invoicing','Receipts']]},
+{n:'Carta QR Pro',k:'qr',cat:'negocio',c:['#3a3a3c','#000000'],url:'https://carta-qr-pro-25b23300.base44.app',
+ es:['Restaurantes','Menú digital para restaurantes que el cliente abre desde un código QR en la mesa.',['Menú digital','Código QR']],
+ en:['Restaurants','Digital menu for restaurants that diners open from a QR code on the table.',['Digital menu','QR code']]},
+{n:'ECO Solutions',k:'leaf',cat:'negocio',c:['#30d0c8','#0f7d77'],url:'https://ecosolutions.base44.app',
+ es:['Presencia digital','Página de presentación de ECO, nuestra marca de soluciones digitales.',['Landing page']],
+ en:['Digital presence','Landing page for ECO, our digital solutions brand.',['Landing page']]},
+{n:'Ilumina al mundo',k:'star',cat:'comunidad',c:['#ff453a','#c41230'],url:'https://ilumina-al-mundo.base44.app',
+ es:['Juego navideño','Desafío navideño: encuentra la máquina de «Ilumina el Mundo» escondida en escenas ilustradas de la Ciudad de México antes de que se acabe el tiempo.',['Juego','Contra reloj','CDMX']],
+ en:['Christmas game','A Christmas challenge: find the “Light the World” machine hidden in illustrated Mexico City scenes before time runs out.',['Game','Timed','Mexico City']]},
+{n:'AhorraCocina',k:'pot',cat:'herramienta',c:['#ffd60a','#f59e0b'],url:'https://ahorra-cocina-copy-23106792.base44.app',
+ es:['Hogar','Herramienta para organizar la cocina y gastar menos en el súper.',['Ahorro','Hogar']],
+ en:['Home','A tool to organize your kitchen and spend less on groceries.',['Savings','Home']]},
+{n:'PRAGMA SE',k:'roof',cat:'negocio',c:['#5ac8fa','#0a64d6'],url:'',
+ es:['Impermeabilización','Gestión de servicios de impermeabilización y mantenimiento: el cliente solicita, sigue el avance con fotos y recibe cotizaciones precisas. Incluye un visualizador con IA.',['Cotizador','Seguimiento','IA']],
+ en:['Waterproofing','Service management for waterproofing and maintenance: clients request work, follow progress with photos and get accurate quotes. Includes an AI visualizer.',['Quote builder','Tracking','AI']]},
+{n:'ECO Agencia Digital',k:'agency',cat:'negocio',c:['#c5a059','#6f5524'],url:'',
+ es:['Agencia','Portafolio de agencia: desarrollo web, automatización, IA y gestión de contenido, con formulario de contacto para captar clientes.',['Captación de clientes','Servicios']],
+ en:['Agency','Agency portfolio: web development, automation, AI and content management, with a contact form to win clients.',['Lead capture','Services']]},
+{n:'ECO WorkSpace',k:'cal',cat:'herramienta',c:['#64d2ff','#2f6bff'],url:'',
+ es:['Reservas','Plataforma de reservas para negocios de servicios: calendario, membresías, tarjeta de lealtad y automatizaciones.',['Agenda','Membresías','Lealtad']],
+ en:['Bookings','Booking platform for service businesses: calendar, memberships, loyalty card and automations.',['Calendar','Memberships','Loyalty']]},
+{n:'TempoTalk',k:'timer',cat:'herramienta',c:['#30d158','#ff9f0a'],url:'',
+ es:['Oratoria','Semáforo inalámbrico para discursos: el iPhone es el control y el iPad muestra el tiempo y los colores al orador.',['Tiempo real','iPhone + iPad']],
+ en:['Public speaking','Wireless timing light for speeches: the iPhone is the remote and the iPad shows the speaker the time and colors.',['Real time','iPhone + iPad']]}];
 
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const host=u=>u.replace(/^https?:\/\//,'').replace(/\/$/,'');
 const live=apps.filter(a=>a.url).length;
+const store=(k,v)=>{try{v===undefined?v=localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){v=null}return v};
 
-document.getElementById('stats').innerHTML=[[apps.length,'apps creadas'],[live,'en línea hoy'],[4,'en construcción']].map(([b,s])=>'<div class="stat glass"><b>'+b+'</b><span>'+s+'</span></div>').join('');
+let lang=store('tdl');
+if(lang!=='es'&&lang!=='en')lang=(navigator.language||'es').toLowerCase().startsWith('en')?'en':'es';
+let cur=store('tdf')||'todas';
+if(!['todas','vivas','negocio','herramienta','comunidad'].includes(cur))cur='todas';
 
 const ring=document.getElementById('ring'),stage=document.getElementById('stage'),tilt=document.getElementById('tilt');
 ring.innerHTML=apps.map((a,i)=>'<div class="t" style="--a:'+(i*360/apps.length)+'deg;--c1:'+a.c[0]+';--c2:'+a.c[1]+'">'+svg(a.k)+'</div>').join('');
@@ -230,40 +276,36 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 tilt.style.transform='rotateX(-12deg)';
 if(!still){stage.parentElement.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tilt.style.transform='rotateX('+(-12-y*14)+'deg) rotateY('+(x*24)+'deg)'});stage.parentElement.addEventListener('pointerleave',()=>{tilt.style.transform='rotateX(-12deg)'})}
 
-const filters=[['todas','Todas'],['vivas','En línea'],['negocio','Negocios'],['herramienta','Herramientas'],['comunidad','Comunidad']];
-let cur='todas';
-try{cur=localStorage.getItem('tdf')||'todas'}catch(e){}
-if(!filters.some(f=>f[0]===cur))cur='todas';
 const chips=document.getElementById('chips'),grid=document.getElementById('grid');
-const card=a=>'<article class="card glass" style="--c1:'+a.c[0]+';--c2:'+a.c[1]+'">'+
-'<div class="top"><div class="icon">'+svg(a.k)+'</div><div><h3>'+esc(a.n)+'</h3><div class="cat">'+esc(a.cl)+'</div></div></div>'+
-'<p>'+esc(a.d)+'</p><ul class="feat">'+a.f.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+
-'<div class="foot">'+(a.url?'<span class="live"><i></i><span class="url">'+esc(host(a.url))+'</span></span><a class="open" href="'+esc(a.url)+'" target="_blank" rel="noopener">Abrir app ↗</a>':'<span class="url">En construcción</span><span class="soon">Próximamente</span>')+'</div></article>';
-const render=()=>{
-chips.innerHTML=filters.map(([k,l])=>'<button class="chip" type="button" id="f-'+k+'" data-k="'+k+'" aria-pressed="'+(k===cur)+'">'+l+'</button>').join('');
+const card=a=>{const t=T[lang],[cl,d,f]=a[lang];return '<article class="card glass" style="--c1:'+a.c[0]+';--c2:'+a.c[1]+'">'+
+'<div class="top"><div class="icon">'+svg(a.k)+'</div><div><h3>'+esc(a.n)+'</h3><div class="cat">'+esc(cl)+'</div></div></div>'+
+'<p>'+esc(d)+'</p><ul class="feat">'+f.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+
+'<div class="foot">'+(a.url?'<span class="live"><i></i>'+t.live+'</span><a class="open" href="'+esc(a.url)+'" target="_blank" rel="noopener">'+t.open+'</a>':'<span class="url">'+t.build+'</span><span class="soon">'+t.soon+'</span>')+'</div></article>'};
+const renderApps=()=>{const t=T[lang];
+chips.setAttribute('aria-label',t.filt);
+chips.innerHTML=Object.keys(t.f).map(k=>'<button class="chip" type="button" id="f-'+k+'" data-k="'+k+'" aria-pressed="'+(k===cur)+'">'+t.f[k]+'</button>').join('');
 const list=apps.filter(a=>cur==='todas'||(cur==='vivas'?a.url:a.cat===cur));
-grid.innerHTML=list.length?list.map(card).join(''):'<p class="empty">No hay apps en esta categoría.</p>';
-};
-chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('tdf',cur)}catch(x){}render()});
-render();
+grid.innerHTML=list.length?list.map(card).join(''):'<p class="empty">'+t.empty+'</p>'};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;store('tdf',cur);renderApps()});
+
+const stepK=[['ear',['#5ac8fa','#0a64d6']],['tool',['#34c759','#0a9b6c']],['rocket',['#ff9f0a','#ff6b1a']]];
+const skillK=[['data',['#64d2ff','#2f6bff']],['plan',['#30d0c8','#0f7d77']],['mic',['#ff6b4a','#c41230']],['roof',['#ffb340','#ff6b1a']]];
+const apply=()=>{const t=T[lang];
+document.documentElement.lang=lang;
+document.title=lang==='en'?'Tenoch Dominguez Apps':'Tenoch Dominguez Apps';
+document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=t[el.dataset.i]});
+document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+document.getElementById('stats').innerHTML=[apps.length,live,apps.length-live].map((b,i)=>'<div class="stat glass"><b>'+b+'</b><span>'+t.s[i]+'</span></div>').join('');
+document.getElementById('how').innerHTML=t.steps.map(([h,p],i)=>'<div class="step glass"><div class="n" style="--c1:'+stepK[i][1][0]+';--c2:'+stepK[i][1][1]+'">'+svg(stepK[i][0])+'</div><h3>'+h+'</h3><p>'+p+'</p></div>').join('');
+document.getElementById('skills').innerHTML=t.skills.map(([h,p],i)=>'<div class="skill"><div class="n" style="--c1:'+skillK[i][1][0]+';--c2:'+skillK[i][1][1]+'">'+svg(skillK[i][0])+'</div><div><b>'+h+'</b><span>'+p+'</span></div></div>').join('');
+renderApps()};
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;store('tdl',lang);apply()});
+apply();
 
 if(!still&&matchMedia('(hover: hover)').matches){
 grid.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--ry',((x-.5)*10)+'deg');c.style.setProperty('--rx',((.5-y)*10)+'deg');c.style.setProperty('--mx',(x*100)+'%');c.style.setProperty('--my',(y*100)+'%')});
 grid.addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
 }
-
-const steps=[
-['ear','Escucho el problema','Entiendo cómo trabaja tu negocio hoy: qué te quita tiempo, qué se pierde y qué números necesitas ver.',['#5ac8fa','#0a64d6']],
-['tool','Construyo rápido','En pocos días tienes una primera versión funcionando para probarla con clientes reales.',['#34c759','#0a9b6c']],
-['rocket','Publico y mejoro','La app queda en línea con su propio enlace, y la seguimos ajustando con lo que dicen tus datos.',['#ff9f0a','#ff6b1a']]];
-document.getElementById('how').innerHTML=steps.map(([k,t,p,c])=>'<div class="step glass"><div class="n" style="--c1:'+c[0]+';--c2:'+c[1]+'">'+svg(k)+'</div><h3>'+t+'</h3><p>'+p+'</p></div>').join('');
-
-const skills=[
-['data','Análisis de datos','Ordeno información para encontrar qué funciona y qué no.',['#64d2ff','#2f6bff']],
-['plan','Planeación y logística','He organizado actividades grandes con muchas personas y detalles.',['#30d0c8','#0f7d77']],
-['mic','Comunicación','Hablo en público con soltura y explico lo técnico en palabras simples.',['#ff6b4a','#c41230']],
-['roof','Oficio en remodelación','Impermeabilización, tablaroca y pintura: conozco el trabajo desde adentro.',['#ffb340','#ff6b1a']]];
-document.getElementById('skills').innerHTML=skills.map(([k,t,p,c])=>'<div class="skill"><div class="n" style="--c1:'+c[0]+';--c2:'+c[1]+'">'+svg(k)+'</div><div><b>'+t+'</b><span>'+p+'</span></div></div>').join('');
 }
 </script>
 </body>
